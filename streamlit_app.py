@@ -160,10 +160,11 @@ def predict(audio_bytes):
         # Emotion prediction
         logits = clf(features_tensor)
 
-        probs = torch.softmax(
-            logits,
-            dim=1
-        ).squeeze().numpy()
+        # probs = torch.softmax(
+        #     logits,
+        #     dim=1
+        # ).squeeze().numpy()
+        probs = (logits).squeeze().numpy()
 
     return dict(zip(classes, probs.tolist()))
 
