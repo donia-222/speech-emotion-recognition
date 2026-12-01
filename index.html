@@ -2,20 +2,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Emotion Recognition from Speech Acoustics for Human-Robot Interaction</title>
+<title>Speech Emotion Recognition | Graduation Project</title>
 
 <style>
+
 :root{
   --bg:#f4f6f5;
-  --card:#fff;
+  --card:#ffffff;
   --text:#244039;
   --muted:#71817c;
   --line:#dde5e2;
   --accent:#173f38;
   --soft:#eaf2ef;
+  --bar:#548f7d;
+  --secondary:#a5b7b0;
+  --white:#ffffff;
 }
 
 body.dark{
@@ -26,236 +30,512 @@ body.dark{
   --line:#2b3a36;
   --accent:#9fd1c2;
   --soft:#21322d;
+  --bar:#79b5a2;
+  --secondary:#627c73;
 }
 
-*{box-sizing:border-box}
+*{
+  box-sizing:border-box;
+}
 
-html{scroll-behavior:smooth}
+html{
+  scroll-behavior:smooth;
+}
 
 body{
   margin:0;
   font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
+  line-height:1.65;
 }
 
 nav{
   position:sticky;
   top:0;
-  z-index:10;
-  background:var(--bg);
+  z-index:100;
+  background:var(--card);
   border-bottom:1px solid var(--line);
 }
 
 .navin{
-  max-width:1100px;
+  max-width:1200px;
   margin:auto;
-  padding:14px 22px;
+  padding:12px 22px;
   display:flex;
   justify-content:space-between;
   align-items:center;
 }
 
-.brand{font-weight:850}
+.brand{
+  font-weight:800;
+  font-size:14px;
+}
 
 .toggle{
-  border:1px solid var(--line);
-  background:var(--card);
+  background:var(--soft);
   color:var(--text);
-  padding:8px 11px;
-  border-radius:10px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:8px 13px;
   cursor:pointer;
 }
 
 main{
-  max-width:1050px;
+  max-width:1200px;
   margin:auto;
-  padding:0 22px 70px;
+  padding:24px 20px 40px;
 }
 
-.hero{padding:75px 0 55px}
+.hero{
+  background:#173f38;
+  color:white;
+  text-align:center;
+  padding:35px 28px;
+  border-radius:16px;
+  margin-bottom:18px;
+}
+
+.university{
+  font-size:14px;
+  color:#d0e2dc;
+  letter-spacing:.04em;
+}
 
 .eyebrow{
-  font-weight:800;
-  letter-spacing:.12em;
-  font-size:12px;
+  font-size:11px;
   text-transform:uppercase;
-  color:var(--muted);
+  letter-spacing:.15em;
+  margin:10px 0;
+  color:#b7d5ca;
 }
 
 h1{
-  font-size:clamp(37px,6vw,65px);
-  line-height:1.04;
-  max-width:970px;
-  margin:14px 0 22px;
+  font-size:clamp(25px,3.8vw,43px);
+  line-height:1.2;
+  max-width:1000px;
+  margin:15px auto 23px;
 }
 
-.lead{
-  max-width:760px;
-  font-size:18px;
-  line-height:1.7;
-  color:var(--muted);
+.authors{
+  font-size:17px;
+  font-weight:650;
 }
 
-.people{
-  display:flex;
-  gap:55px;
-  flex-wrap:wrap;
-  margin-top:30px;
-  padding-top:24px;
-  border-top:1px solid var(--line);
-}
-
-.people b{
-  display:block;
+.supervisor{
+  font-size:14px;
+  color:#d0e2dc;
   margin-top:5px;
 }
 
-.label{
-  font-size:12px;
-  text-transform:uppercase;
-  letter-spacing:.08em;
-  color:var(--muted);
-}
-
-section{padding:38px 0}
-
-h2{
-  font-size:31px;
-  margin:0 0 11px;
-}
-
-.intro{
-  color:var(--muted);
-  line-height:1.72;
-  max-width:830px;
-  margin:0 0 23px;
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  margin-bottom:18px;
 }
 
 .card{
   background:var(--card);
   border:1px solid var(--line);
-  border-radius:19px;
-  padding:24px;
-  box-shadow:0 10px 30px rgba(20,40,34,.04);
+  border-radius:14px;
+  padding:23px;
+  min-width:0;
 }
 
-.flow,.four{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;
+.full{
+  grid-column:1/-1;
 }
 
-.step{text-align:center}
-
-.num{
-  width:36px;
-  height:36px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  margin:0 auto 11px;
-  background:var(--soft);
-  font-weight:800;
+h2{
+  color:var(--accent);
+  font-size:22px;
+  line-height:1.3;
+  margin:0 0 15px;
+  padding-bottom:10px;
+  border-bottom:2px solid var(--line);
 }
 
-.step b{display:block}
+h3{
+  font-size:16px;
+  margin:15px 0 8px;
+}
 
-.step span{
-  font-size:13px;
+p{
+  margin:8px 0;
+  font-size:14px;
+}
+
+.muted{
   color:var(--muted);
 }
 
-.emotion{
+ul{
+  padding-left:20px;
+  margin:8px 0;
+  font-size:14px;
+}
+
+li{
+  margin:5px 0;
+}
+
+.flow{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+  margin-top:20px;
+}
+
+.step{
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:12px;
   text-align:center;
+  padding:17px 10px;
+  position:relative;
+}
+
+.step:not(:last-child)::after{
+  content:"→";
+  position:absolute;
+  right:-13px;
+  top:42%;
+  color:var(--accent);
+  font-weight:bold;
+  z-index:1;
+}
+
+.step-icon{
+  font-size:30px;
+  margin-bottom:6px;
+}
+
+.step b{
+  display:block;
+  font-size:13px;
+}
+
+.step small{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.feature-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:16px;
+}
+
+.feature{
+  background:var(--soft);
+  padding:15px;
+  border-radius:10px;
+}
+
+.feature b{
+  font-size:14px;
+}
+
+.feature p{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.dataset{
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.dataset:last-child{
+  border-bottom:none;
+}
+
+.dataset-name{
+  font-size:15px;
+  font-weight:750;
+}
+
+.dataset-number{
+  font-size:27px;
   font-weight:800;
+  color:var(--accent);
+  line-height:1.3;
+}
+
+.dataset p{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.emotions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:15px;
+}
+
+.emotion{
+  background:var(--soft);
+  border-radius:12px;
+  text-align:center;
+  padding:19px 8px;
+  font-weight:700;
+  font-size:14px;
 }
 
 .emotion span{
   display:block;
-  font-size:28px;
+  font-size:33px;
+  margin-bottom:5px;
+}
+
+.result-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.chart{
+  background:var(--soft);
+  padding:18px;
+  border-radius:12px;
+}
+
+.chart h3{
+  margin-top:0;
+}
+
+.bar-item{
+  margin:17px 0;
+}
+
+.bar-label{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  font-size:12px;
   margin-bottom:6px;
 }
 
-.demo{
-  text-align:center;
-  max-width:760px;
-  margin:auto;
+.bar-label strong{
+  white-space:nowrap;
 }
 
-.btn{
-  display:inline-block;
-  border:0;
-  border-radius:12px;
-  padding:15px 24px;
-  font-weight:800;
-  font-size:15px;
-  cursor:pointer;
-  text-decoration:none;
+.track{
+  height:13px;
+  border-radius:5px;
+  background:var(--line);
+  overflow:hidden;
 }
 
-.analyze{
-  background:var(--accent);
-  color:var(--card);
-  min-width:220px;
+.fill{
+  height:100%;
+  background:var(--bar);
+  border-radius:5px;
 }
 
-.analyze:hover{
-  opacity:.85;
+.fill.secondary{
+  background:var(--secondary);
 }
 
-.note,.placeholder{
+.highlight{
+  margin-top:15px;
+  padding:12px;
+  border-left:3px solid var(--bar);
+  background:var(--soft);
   font-size:13px;
+}
+
+.note{
+  font-size:11px;
   color:var(--muted);
+  margin-top:12px;
+}
+
+details{
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin-top:15px;
+  overflow:hidden;
+}
+
+summary{
+  background:var(--soft);
+  padding:14px 16px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
 }
 
 .tablewrap{
   overflow-x:auto;
-  border:1px solid var(--line);
-  border-radius:18px;
-  background:var(--card);
 }
 
 table{
-  width:100%;
   border-collapse:collapse;
-  min-width:760px;
+  width:100%;
+  min-width:650px;
 }
 
 th,td{
-  text-align:left;
-  padding:14px;
+  padding:11px 12px;
   border-bottom:1px solid var(--line);
+  text-align:left;
   vertical-align:top;
-  font-size:14px;
+  font-size:12px;
 }
 
-th{background:var(--soft)}
+th{
+  background:var(--soft);
+  color:var(--text);
+  font-weight:750;
+}
 
-tr:last-child td{border-bottom:0}
+tr:last-child td{
+  border-bottom:0;
+}
 
-.future{
-  border:1px dashed var(--line);
-  padding:22px;
-  border-radius:17px;
+.best{
+  font-weight:800;
+  color:var(--accent);
+}
+
+.ablation-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.ablation-card{
+  background:var(--soft);
+  border-radius:12px;
+  padding:18px;
+}
+
+.ablation-card h3{
+  margin-top:0;
+}
+
+.improvement{
+  font-size:27px;
+  font-weight:800;
+  color:var(--accent);
+  margin-top:15px;
+}
+
+.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+  font-size:12px;
   color:var(--muted);
+  margin:10px 0 18px;
+}
+
+.legend span{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.dot{
+  width:11px;
+  height:11px;
+  border-radius:3px;
+  background:var(--bar);
+}
+
+.dot.secondary{
+  background:var(--secondary);
+}
+
+.demo{
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.demo-icon{
+  font-size:42px;
+}
+
+.btn{
+  display:inline-block;
+  background:#173f38;
+  color:white;
+  text-decoration:none;
+  padding:13px 25px;
+  border-radius:9px;
+  font-size:14px;
+  font-weight:750;
+  margin-top:17px;
+  transition:opacity .2s;
+}
+
+body.dark .btn{
+  background:#9fd1c2;
+  color:#173f38;
+}
+
+.btn:hover{
+  opacity:.8;
 }
 
 footer{
-  text-align:center;
   border-top:1px solid var(--line);
-  padding:28px;
+  text-align:center;
+  padding:22px;
+  font-size:12px;
   color:var(--muted);
 }
 
-@media(max-width:760px){
-  .flow,.four{grid-template-columns:1fr 1fr}
-  .hero{padding-top:45px}
+@media(max-width:800px){
+
+  .grid,
+  .result-grid,
+  .ablation-grid{
+    grid-template-columns:1fr;
+  }
+
+  .flow{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .step::after{
+    display:none;
+  }
+
+  .hero{
+    padding:25px 18px;
+  }
+
+  .card{
+    padding:18px;
+  }
 }
 
-@media(max-width:480px){
-  .flow,.four{grid-template-columns:1fr}
+@media(max-width:420px){
+
+  main{
+    padding:12px;
+  }
+
+  .feature-grid{
+    grid-template-columns:1fr;
+  }
+
+  .authors{
+    font-size:14px;
+  }
 }
+
 </style>
 </head>
 
@@ -263,9 +543,10 @@ footer{
 
 <nav>
   <div class="navin">
-    <div class="brand">SER · Graduation Project</div>
+    <div class="brand">SER · Graduation Project 2026</div>
 
     <button class="toggle"
+      aria-label="Toggle dark mode"
       onclick="document.body.classList.toggle('dark')">
       ☾ / ☀
     </button>
@@ -278,380 +559,886 @@ footer{
 
 <header class="hero">
 
+  <div class="university">
+    Prince Sattam bin Abdulaziz University
+    <br>
+    College of Engineering · Electrical Engineering
+  </div>
+
   <div class="eyebrow">
-    Graduation Project · Human–Robot Interaction
+    Graduation Project 2026
   </div>
 
   <h1>
     Emotion Recognition from Speech Acoustics
-    for Human-Robot Interaction
+    for Human–Robot Interaction
   </h1>
 
-  <p class="lead">
-    A Speech Emotion Recognition project that investigates
-    how emotion can be identified from human speech to
-    support more natural and emotion-aware interaction
-    between humans and robots.
-  </p>
+  <div class="authors">
+    Donia Al-Barrak &nbsp; · &nbsp; Shomoukh Al-Otaibi
+  </div>
 
-  <div class="people">
-
-    <div>
-      <span class="label">Presented by</span>
-      <b>Donia Al-Barrak</b>
-      <b>Shomoukh Al-Otaibi</b>
-    </div>
-
-    <div>
-      <span class="label">Supervisor</span>
-      <b>Dr. Muath Al-Suhaibani</b>
-    </div>
-
+  <div class="supervisor">
+    Supervised by Dr. Muath Al-Suhaibani
   </div>
 
 </header>
 
-<!-- ABOUT THE PROJECT -->
+<!-- INTRODUCTION AND OBJECTIVES -->
 
-<section>
+<div class="grid">
 
-  <h2>About the Project</h2>
+  <section class="card">
 
-  <p class="intro">
-    This project explores engineered acoustic features,
-    deep learning, and pretrained speech representations
-    to recognize emotions from speech. A web-based prototype
-    demonstrates its potential for Human–Robot Interaction.
-  </p>
+    <h2>Introduction</h2>
 
-  <div class="card">
-
-    <b>Approach</b>
-
-    <p class="intro" style="margin:8px 0 0">
-      MLP, 1D-CNN, LSTM, BiLSTM, Wav2Vec2, and feature
-      fusion were investigated, alongside audio
-      preprocessing and cross-validation.
+    <p>
+      Speech contains acoustic information that reflects
+      human emotions. Speech Emotion Recognition (SER)
+      aims to identify these emotions automatically,
+      supporting more natural and emotion-aware
+      Human–Robot Interaction.
     </p>
 
-  </div>
-
-</section>
-
-<!-- HOW IT WORKS -->
-
-<section>
-
-  <h2>How It Works</h2>
-
-  <p class="intro">
-    The web demonstration allows a user to record speech
-    and receive an emotion prediction from a trained model.
-  </p>
-
-  <div class="flow">
-
-    <div class="card step">
-      <div class="num">1</div>
-      <b>Speech Input</b>
-      <span>Record a short voice message</span>
-    </div>
-
-    <div class="card step">
-      <div class="num">2</div>
-      <b>Audio Processing</b>
-      <span>Prepare the speech for the model</span>
-    </div>
-
-    <div class="card step">
-      <div class="num">3</div>
-      <b>Trained Model</b>
-      <span>Analyze speech information</span>
-    </div>
-
-    <div class="card step">
-      <div class="num">4</div>
-      <b>Prediction</b>
-      <span>Emotion + confidence</span>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- EMOTION CLASSES -->
-
-<section>
-
-  <h2>Emotion Classes</h2>
-
-  <div class="four">
-
-    <div class="card emotion">
-      <span>😊</span>Happy
-    </div>
-
-    <div class="card emotion">
-      <span>😢</span>Sad
-    </div>
-
-    <div class="card emotion">
-      <span>😠</span>Angry
-    </div>
-
-    <div class="card emotion">
-      <span>😐</span>Neutral
-    </div>
-
-  </div>
-
-</section>
-
-<!-- LIVE DEMONSTRATION -->
-
-<section id="try-model">
-
-  <h2>Try Our Model</h2>
-
-  <p class="intro">
-    Experience our Speech Emotion Recognition system.
-    Record your voice or upload an audio file to receive
-    a prediction of the speaker's emotion.
-  </p>
-
-  <div class="card demo">
-
-    <h3>🎙️ Live Emotion Recognition</h3>
-
-    <p class="intro" style="margin:10px auto 24px">
-      The interactive prototype analyzes speech and
-      predicts one of four emotions:
-      Happy, Sad, Angry, or Neutral.
+    <p>
+      This project investigates engineered acoustic
+      features, deep learning models, and pretrained
+      speech representations for emotion classification.
     </p>
 
-    <a
-      class="btn analyze"
-      href="https://ser-emotion-recognition.streamlit.app/"
-      target="_blank"
-      rel="noopener noreferrer">
-      🎤 Try Our Model
-    </a>
+  </section>
 
-    <p class="note" style="margin-top:20px">
-      The demonstration opens in a new tab.
-      Audio can be recorded or uploaded directly
-      in the application.
+  <section class="card">
+
+    <h2>Objectives</h2>
+
+    <ul>
+      <li>Recognize four emotions from speech.</li>
+      <li>Investigate different deep learning models.</li>
+      <li>Combine engineered and learned speech features.</li>
+      <li>Evaluate preprocessing and feature fusion.</li>
+      <li>Develop an interactive web-based prototype.</li>
+    </ul>
+
+  </section>
+
+</div>
+
+<!-- METHODOLOGY -->
+
+<div class="grid">
+
+  <section class="card full">
+
+    <h2>Proposed Methodology</h2>
+
+    <div class="flow">
+
+      <div class="step">
+        <div class="step-icon">🎙️</div>
+        <b>Speech Input</b>
+        <small>Audio recordings</small>
+      </div>
+
+      <div class="step">
+        <div class="step-icon">〰️</div>
+        <b>Preprocessing</b>
+        <small>Audio preparation and noise reduction</small>
+      </div>
+
+      <div class="step">
+        <div class="step-icon">▥</div>
+        <b>Feature Extraction</b>
+        <small>Engineered and learned features</small>
+      </div>
+
+      <div class="step">
+        <div class="step-icon">◎</div>
+        <b>Classification</b>
+        <small>Neural network models</small>
+      </div>
+
+      <div class="step">
+        <div class="step-icon">💬</div>
+        <b>Emotion Prediction</b>
+        <small>Four emotion classes</small>
+      </div>
+
+    </div>
+
+    <div class="feature-grid">
+
+      <div class="feature">
+
+        <b>Engineered Acoustic Features</b>
+
+        <p>
+          MFCC, Chroma, Mel Spectrogram,
+          Spectral Contrast, and Zero-Crossing Rate.
+        </p>
+
+      </div>
+
+      <div class="feature">
+
+        <b>Learned Speech Representations</b>
+
+        <p>
+          Facebook Wav2Vec2 and SUPERB Wav2Vec2,
+          including hybrid feature fusion.
+        </p>
+
+      </div>
+
+      <div class="feature">
+
+        <b>Audio Preprocessing</b>
+
+        <p>
+          Voiced-region weighting, spectral gating,
+          and silence trimming were investigated.
+        </p>
+
+      </div>
+
+      <div class="feature">
+
+        <b>Model Evaluation</b>
+
+        <p>
+          Random splitting, speaker-based splitting,
+          5-fold cross-validation, and repeated
+          cross-validation.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+<!-- DATASETS AND EMOTIONS -->
+
+<div class="grid">
+
+  <section class="card">
+
+    <h2>Datasets</h2>
+
+    <div class="dataset">
+
+      <div class="dataset-name">TESS</div>
+
+      <p>
+        Used during the initial experiments.
+      </p>
+
+    </div>
+
+    <div class="dataset">
+
+      <div class="dataset-number">7,664</div>
+
+      <div class="dataset-name">
+        Merged Dataset
+      </div>
+
+      <p>
+        Selected recordings from TESS, RAVDESS,
+        SAVEE, and CREMA-D.
+      </p>
+
+    </div>
+
+    <div class="dataset">
+
+      <div class="dataset-number">4,490</div>
+
+      <div class="dataset-name">
+        IEMOCAP
+      </div>
+
+      <p>
+        Selected recordings for further evaluation,
+        preprocessing, and ablation experiments.
+      </p>
+
+    </div>
+
+    <p class="note">
+      Recording counts refer to the four selected
+      emotion classes.
     </p>
 
-  </div>
+  </section>
 
-</section>
+  <section class="card">
+
+    <h2>Emotion Classes</h2>
+
+    <p class="muted">
+      The classification task focuses on four emotions.
+    </p>
+
+    <div class="emotions">
+
+      <div class="emotion">
+        <span>😊</span>
+        Happy
+      </div>
+
+      <div class="emotion">
+        <span>😢</span>
+        Sad
+      </div>
+
+      <div class="emotion">
+        <span>😠</span>
+        Angry
+      </div>
+
+      <div class="emotion">
+        <span>😐</span>
+        Neutral
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
 
 <!-- EXPERIMENTAL RESULTS -->
 
-<section>
+<div class="grid">
 
-  <h2>Models &amp; Experiments</h2>
+  <section class="card full">
 
-  <p class="intro">
-    Selected results from 5-fold cross-validation.
-    Accuracy is reported as mean ± standard deviation.
-  </p>
+    <h2>Experimental Results</h2>
 
-  <div class="tablewrap">
+    <p class="muted">
+      Selected model comparisons using
+      5-fold cross-validation.
+    </p>
 
-    <table>
+    <div class="result-grid">
 
-      <thead>
-        <tr>
-          <th>Model</th>
-          <th>Dataset</th>
-          <th>Accuracy</th>
-          <th>Weighted F1</th>
-        </tr>
-      </thead>
+      <!-- MERGED DATASET CHART -->
 
-      <tbody>
+      <div class="chart">
 
-        <tr>
-          <td>MLP – Engineered Features</td>
-          <td>Merged Dataset</td>
-          <td>78.71% ± 0.88%</td>
-          <td>0.79</td>
-        </tr>
+        <h3>Merged Dataset</h3>
 
-        <tr>
-          <td>Facebook Wav2Vec2 + Engineered Features</td>
-          <td>Merged Dataset</td>
-          <td>84.29% ± 1.39%</td>
-          <td>0.84</td>
-        </tr>
+        <div class="bar-item">
 
-        <tr>
-          <td>SUPERB Wav2Vec2 + Engineered Features</td>
-          <td>Merged Dataset</td>
-          <td>82.65% ± 2.23%</td>
-          <td>0.83</td>
-        </tr>
+          <div class="bar-label">
+            <span>MLP</span>
+            <strong>78.71%</strong>
+          </div>
 
-        <tr>
-          <td>MLP – Engineered Features</td>
-          <td>IEMOCAP</td>
-          <td>70.53% ± 1.14%</td>
-          <td>0.69</td>
-        </tr>
+          <div class="track">
+            <div class="fill" style="width:78.71%"></div>
+          </div>
 
-        <tr>
-          <td>Facebook Wav2Vec2 + Engineered Features</td>
-          <td>IEMOCAP</td>
-          <td>71.78% ± 0.82%</td>
-          <td>0.71</td>
-        </tr>
+        </div>
 
-        <tr>
-          <td>SUPERB Wav2Vec2 + Engineered Features</td>
-          <td>IEMOCAP</td>
-          <td>71.20% ± 0.92%</td>
-          <td>0.71</td>
-        </tr>
+        <div class="bar-item">
 
-      </tbody>
+          <div class="bar-label">
+            <span>Facebook Wav2Vec2 + EF</span>
+            <strong>84.29%</strong>
+          </div>
 
-    </table>
+          <div class="track">
+            <div class="fill" style="width:84.29%"></div>
+          </div>
 
-  </div>
+        </div>
 
-  <p class="note">
-    Results are dataset-specific and do not represent
-    live-demo accuracy.
-  </p>
+        <div class="bar-item">
 
-</section>
+          <div class="bar-label">
+            <span>SUPERB Wav2Vec2 + EF</span>
+            <strong>82.65%</strong>
+          </div>
+
+          <div class="track">
+            <div class="fill" style="width:82.65%"></div>
+          </div>
+
+        </div>
+
+        <div class="highlight">
+          Highest mean accuracy:
+          <b>84.29% ± 1.39%</b>
+        </div>
+
+      </div>
+
+      <!-- IEMOCAP CHART -->
+
+      <div class="chart">
+
+        <h3>IEMOCAP</h3>
+
+        <div class="bar-item">
+
+          <div class="bar-label">
+            <span>MLP</span>
+            <strong>70.53%</strong>
+          </div>
+
+          <div class="track">
+            <div class="fill" style="width:70.53%"></div>
+          </div>
+
+        </div>
+
+        <div class="bar-item">
+
+          <div class="bar-label">
+            <span>Facebook Wav2Vec2 + EF</span>
+            <strong>71.78%</strong>
+          </div>
+
+          <div class="track">
+            <div class="fill" style="width:71.78%"></div>
+          </div>
+
+        </div>
+
+        <div class="bar-item">
+
+          <div class="bar-label">
+            <span>SUPERB Wav2Vec2 + EF</span>
+            <strong>71.20%</strong>
+          </div>
+
+          <div class="track">
+            <div class="fill" style="width:71.20%"></div>
+          </div>
+
+        </div>
+
+        <div class="highlight">
+          Highest mean accuracy:
+          <b>71.78% ± 0.82%</b>
+        </div>
+
+      </div>
+
+    </div>
+
+    <p class="note">
+      EF = Engineered Features.
+      Results are dataset-specific and do not
+      represent live-demo accuracy.
+    </p>
+
+    <!-- INITIAL EXPERIMENTS TABLE -->
+
+    <details>
+
+      <summary>
+        Initial Experiments — View Results
+      </summary>
+
+      <div class="tablewrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Experiment</th>
+              <th>Approach</th>
+              <th>Accuracy</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>1</td>
+              <td>Initial TESS experiment</td>
+              <td>≈99%</td>
+            </tr>
+
+            <tr>
+              <td>2</td>
+              <td>Merged Dataset + Speaker Split</td>
+              <td>≈47%</td>
+            </tr>
+
+            <tr>
+              <td>3</td>
+              <td>Improved Features + Speaker Split</td>
+              <td>≈50%</td>
+            </tr>
+
+            <tr>
+              <td>4</td>
+              <td>Four Emotions + MLP</td>
+              <td>≈76.5%</td>
+            </tr>
+
+            <tr>
+              <td>5</td>
+              <td>Improved MLP Training</td>
+              <td>≈79%</td>
+            </tr>
+
+            <tr>
+              <td>6</td>
+              <td>MLP vs. Initial 1D-CNN</td>
+              <td>79.5% / 51.5%</td>
+            </tr>
+
+            <tr>
+              <td>7</td>
+              <td>MLP vs. Corrected 1D-CNN</td>
+              <td>71.17% / 78.34%</td>
+            </tr>
+
+            <tr>
+              <td>8</td>
+              <td>LSTM with Aggregated Features</td>
+              <td>≈53%</td>
+            </tr>
+
+            <tr>
+              <td>9</td>
+              <td>LSTM with Sequential Features</td>
+              <td>≈17.9%</td>
+            </tr>
+
+            <tr>
+              <td>10</td>
+              <td>Weighted Features: MLP / BiLSTM</td>
+              <td>77.8% / 60.2%</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <p class="note" style="padding:0 15px">
+        The initial TESS result may have been influenced
+        by speaker overlap. Different evaluation settings
+        limit direct comparisons between these experiments.
+      </p>
+
+    </details>
+
+    <!-- MERGED DATASET EXPERIMENTS -->
+
+    <details>
+
+      <summary>
+        Merged Dataset — Full Experimental Results
+      </summary>
+
+      <div class="tablewrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Evaluation</th>
+              <th>Accuracy</th>
+              <th>Weighted F1</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>Baseline MLP</td>
+              <td>Random 80/20</td>
+              <td>79.32%</td>
+              <td>0.79</td>
+            </tr>
+
+            <tr>
+              <td>Facebook Wav2Vec2</td>
+              <td>Random 80/20</td>
+              <td>81% / 84%</td>
+              <td>0.81 / 0.84</td>
+            </tr>
+
+            <tr>
+              <td>SUPERB Wav2Vec2</td>
+              <td>Random 80/20</td>
+              <td>83%</td>
+              <td>0.83</td>
+            </tr>
+
+            <tr>
+              <td>MLP</td>
+              <td>Repeated 5-Fold × 3</td>
+              <td>78.91% ± 1.17%</td>
+              <td>0.79</td>
+            </tr>
+
+            <tr>
+              <td>Facebook Wav2Vec2</td>
+              <td>Repeated 5-Fold × 3</td>
+              <td>82.74% ± 0.91%</td>
+              <td>0.83</td>
+            </tr>
+
+            <tr>
+              <td>SUPERB Wav2Vec2</td>
+              <td>Repeated 5-Fold × 3</td>
+              <td>82.14% ± 1.67%</td>
+              <td>0.82</td>
+            </tr>
+
+            <tr>
+              <td>MLP</td>
+              <td>5-Fold</td>
+              <td>78.71% ± 0.88%</td>
+              <td>0.79</td>
+            </tr>
+
+            <tr>
+              <td>Facebook Wav2Vec2 + EF</td>
+              <td>5-Fold</td>
+              <td class="best">84.29% ± 1.39%</td>
+              <td>0.84</td>
+            </tr>
+
+            <tr>
+              <td>SUPERB Wav2Vec2 + EF</td>
+              <td>5-Fold</td>
+              <td>82.65% ± 2.23%</td>
+              <td>0.83</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </details>
+
+    <!-- IEMOCAP EXPERIMENTS -->
+
+    <details>
+
+      <summary>
+        IEMOCAP — Full Experimental Results
+      </summary>
+
+      <div class="tablewrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Preprocessing</th>
+              <th>Accuracy</th>
+              <th>Weighted F1</th>
+              <th>Macro F1</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>MLP</td>
+              <td>Original</td>
+              <td>70.53% ± 1.14%</td>
+              <td>0.69</td>
+              <td>0.65</td>
+            </tr>
+
+            <tr>
+              <td>Facebook Wav2Vec2 + EF</td>
+              <td>Original</td>
+              <td class="best">71.78% ± 0.82%</td>
+              <td>0.71</td>
+              <td>0.68</td>
+            </tr>
+
+            <tr>
+              <td>SUPERB Wav2Vec2 + EF</td>
+              <td>Original</td>
+              <td>71.20% ± 0.92%</td>
+              <td>0.71</td>
+              <td>0.67</td>
+            </tr>
+
+            <tr>
+              <td>Facebook Wav2Vec2 + EF</td>
+              <td>Spectral Gating (0.45)</td>
+              <td>70.49% ± 0.82%</td>
+              <td>0.70</td>
+              <td>0.67</td>
+            </tr>
+
+            <tr>
+              <td>Facebook Wav2Vec2 + EF</td>
+              <td>Silence Trimming</td>
+              <td>70.51% ± 0.82%</td>
+              <td>0.70</td>
+              <td>0.67</td>
+            </tr>
+
+            <tr>
+              <td>SUPERB Wav2Vec2 + EF</td>
+              <td>Spectral Gating (0.45)</td>
+              <td>71.56% ± 0.52%</td>
+              <td>0.71</td>
+              <td>0.68</td>
+            </tr>
+
+            <tr>
+              <td>MLP</td>
+              <td>Spectral Gating (0.45)</td>
+              <td>69.93% ± 0.98%</td>
+              <td>0.69</td>
+              <td>0.65</td>
+            </tr>
+
+            <tr>
+              <td>Facebook Wav2Vec2</td>
+              <td>Spectral Gating (0.45)</td>
+              <td>67.88% ± 1.77%</td>
+              <td>0.67</td>
+              <td>0.64</td>
+            </tr>
+
+            <tr>
+              <td>SUPERB Wav2Vec2</td>
+              <td>Spectral Gating (0.45)</td>
+              <td>68.55% ± 0.74%</td>
+              <td>0.68</td>
+              <td>0.65</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <p class="note" style="padding:0 15px">
+        All IEMOCAP results shown use 5-fold
+        cross-validation. Accuracy is reported
+        as mean ± standard deviation.
+      </p>
+
+    </details>
+
+  </section>
+
+</div>
 
 <!-- ABLATION STUDY -->
 
-<section>
+<div class="grid">
 
-  <h2>Ablation Study</h2>
+  <section class="card full">
 
-  <div class="card">
+    <h2>Ablation Study</h2>
 
-    <p class="intro" style="margin:0">
-      On IEMOCAP with spectral gating, adding engineered
-      features improved accuracy from 67.88% to 70.49%
-      for Facebook Wav2Vec2 and from 68.55% to 71.56%
-      for SUPERB Wav2Vec2.
+    <p class="muted">
+      Evaluating the contribution of engineered features
+      using IEMOCAP and spectral gating (0.45).
     </p>
 
-  </div>
+    <div class="legend">
 
-</section>
+      <span>
+        <i class="dot secondary"></i>
+        Without Feature Fusion
+      </span>
 
-<!-- DATASETS -->
+      <span>
+        <i class="dot"></i>
+        With Feature Fusion
+      </span>
 
-<section>
-
-  <h2>Datasets</h2>
-
-  <div class="card">
-
-    <b>TESS</b>
-
-    <p class="intro">
-      Used in the initial experiments.
-    </p>
-
-    <b>Merged Dataset · 7,664 recordings</b>
-
-    <p class="intro">
-      Combines TESS, RAVDESS, SAVEE, and CREMA-D,
-      using four selected emotion classes.
-    </p>
-
-    <b>IEMOCAP · 4,490 recordings</b>
-
-    <p class="intro" style="margin-bottom:0">
-      Used for further evaluation, audio preprocessing,
-      and ablation experiments.
-    </p>
-
-  </div>
-
-</section>
-
-<!-- POTENTIAL APPLICATIONS -->
-
-<section>
-
-  <h2>Potential Applications</h2>
-
-  <div class="four">
-
-    <div class="card step">
-      <b>Human–Robot Interaction</b>
-      <span>Emotion-aware robot responses</span>
     </div>
 
-    <div class="card step">
-      <b>Smart Assistants</b>
-      <span>More adaptive voice interaction</span>
+    <div class="ablation-grid">
+
+      <div class="ablation-card">
+
+        <h3>Facebook Wav2Vec2</h3>
+
+        <div class="bar-item">
+
+          <div class="bar-label">
+            <span>Without EF</span>
+            <strong>67.88%</strong>
+          </div>
+
+          <div class="track">
+            <div class="fill secondary"
+              style="width:67.88%"></div>
+          </div>
+
+        </div>
+
+        <div class="bar-item">
+
+          <div class="bar-label">
+            <span>With EF</span>
+            <strong>70.49%</strong>
+          </div>
+
+          <div class="track">
+            <div class="fill"
+              style="width:70.49%"></div>
+          </div>
+
+        </div>
+
+        <div class="improvement">
+          +2.61 pp
+        </div>
+
+        <p class="muted">
+          Accuracy improvement
+        </p>
+
+      </div>
+
+      <div class="ablation-card">
+
+        <h3>SUPERB Wav2Vec2</h3>
+
+        <div class="bar-item">
+
+          <div class="bar-label">
+            <span>Without EF</span>
+            <strong>68.55%</strong>
+          </div>
+
+          <div class="track">
+            <div class="fill secondary"
+              style="width:68.55%"></div>
+          </div>
+
+        </div>
+
+        <div class="bar-item">
+
+          <div class="bar-label">
+            <span>With EF</span>
+            <strong>71.56%</strong>
+          </div>
+
+          <div class="track">
+            <div class="fill"
+              style="width:71.56%"></div>
+          </div>
+
+        </div>
+
+        <div class="improvement">
+          +3.01 pp
+        </div>
+
+        <p class="muted">
+          Accuracy improvement
+        </p>
+
+      </div>
+
     </div>
 
-    <div class="card step">
-      <b>Interactive Systems</b>
-      <span>Understanding emotion from speech</span>
-    </div>
-
-    <div class="card step">
-      <b>Social Robotics</b>
-      <span>Potential emotion-aware interaction</span>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- FUTURE WORK -->
-
-<section>
-
-  <h2>Future Work</h2>
-
-  <div class="future">
-    Multilingual emotion recognition ·
-    Speaker-independent evaluation ·
-    Real-world noise robustness ·
-    Robot integration
-  </div>
-
-</section>
-
-<!-- PROJECT TEAM -->
-
-<section>
-
-  <h2>Project Team</h2>
-
-  <div class="card">
-
-    <b>Donia Al-Barrak</b>
-    <br>
-    <b>Shomoukh Al-Otaibi</b>
-
-    <p class="intro" style="margin:15px 0 0">
-      <b>Supervisor:</b>
-      Dr. Muath Al-Suhaibani
+    <p class="note">
+      pp = percentage points.
+      Feature fusion improved the observed mean accuracy
+      of both models under these experimental conditions.
     </p>
 
-  </div>
+  </section>
 
-</section>
+</div>
+
+<!-- CONCLUSION AND LIVE DEMONSTRATION -->
+
+<div class="grid">
+
+  <section class="card">
+
+    <h2>Conclusion</h2>
+
+    <p>
+      Combining engineered acoustic features with
+      pretrained speech representations improved
+      emotion recognition performance in the evaluated
+      feature fusion experiments.
+    </p>
+
+    <p>
+      The highest mean cross-validation accuracy
+      achieved was <b>84.29%</b> on the Merged Dataset
+      and <b>71.78%</b> on IEMOCAP.
+    </p>
+
+    <p>
+      The web-based prototype demonstrates the potential
+      application of speech emotion recognition in
+      Human–Robot Interaction.
+    </p>
+
+  </section>
+
+  <section class="card demo" id="try-model">
+
+    <h2 style="width:100%">
+      Live Demonstration
+    </h2>
+
+    <div class="demo-icon">
+      🎙️
+    </div>
+
+    <h3>
+      Try Our Emotion Recognition System
+    </h3>
+
+    <p class="muted">
+      Record your voice or upload an audio file
+      to receive an emotion prediction.
+    </p>
+
+    <a class="btn"
+       href="https://ser-emotion-recognition.streamlit.app/"
+       target="_blank"
+       rel="noopener noreferrer">
+
+      Try Our Model ↗
+
+    </a>
+
+    <p class="note">
+      Opens the interactive application in a new tab.
+    </p>
+
+  </section>
+
+</div>
 
 </main>
 
 <footer>
-  Graduation Project · Electrical Engineering ·
-  Prince Sattam bin Abdulaziz University · 2026
+
+  Electrical Engineering · Graduation Project 2026
+  <br>
+  Prince Sattam bin Abdulaziz University
+
 </footer>
 
 </body>
