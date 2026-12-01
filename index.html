@@ -1,5 +1,5 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -264,6 +264,7 @@ footer{
 <nav>
   <div class="navin">
     <div class="brand">SER · Graduation Project</div>
+
     <button class="toggle"
       onclick="document.body.classList.toggle('dark')">
       ☾ / ☀
@@ -273,7 +274,10 @@ footer{
 
 <main>
 
+<!-- PROJECT HEADER -->
+
 <header class="hero">
+
   <div class="eyebrow">
     Graduation Project · Human–Robot Interaction
   </div>
@@ -291,6 +295,7 @@ footer{
   </p>
 
   <div class="people">
+
     <div>
       <span class="label">Presented by</span>
       <b>Donia Al-Barrak</b>
@@ -301,33 +306,42 @@ footer{
       <span class="label">Supervisor</span>
       <b>Dr. Muath Al-Suhaibani</b>
     </div>
+
   </div>
+
 </header>
 
+<!-- ABOUT THE PROJECT -->
+
 <section>
+
   <h2>About the Project</h2>
 
   <p class="intro">
-    Human speech carries more than words; it also contains
-    acoustic information related to emotion. This project
-    focuses on Speech Emotion Recognition (SER), where
-    speech recordings are processed and analyzed by
-    trained models to classify the speaker's emotion.
+    This project explores engineered acoustic features,
+    deep learning, and pretrained speech representations
+    to recognize emotions from speech. A web-based prototype
+    demonstrates its potential for Human–Robot Interaction.
   </p>
 
   <div class="card">
-    <b>Current emotion classes</b>
+
+    <b>Approach</b>
+
     <p class="intro" style="margin:8px 0 0">
-      The current system focuses on four classes:
-      Happy, Sad, Angry, and Neutral.
-      The project is still under development and the
-      final model and evaluation will be updated as
-      experiments are completed.
+      MLP, 1D-CNN, LSTM, BiLSTM, Wav2Vec2, and feature
+      fusion were investigated, alongside audio
+      preprocessing and cross-validation.
     </p>
+
   </div>
+
 </section>
 
+<!-- HOW IT WORKS -->
+
 <section>
+
   <h2>How It Works</h2>
 
   <p class="intro">
@@ -336,6 +350,7 @@ footer{
   </p>
 
   <div class="flow">
+
     <div class="card step">
       <div class="num">1</div>
       <b>Speech Input</b>
@@ -359,31 +374,43 @@ footer{
       <b>Prediction</b>
       <span>Emotion + confidence</span>
     </div>
+
   </div>
+
 </section>
 
+<!-- EMOTION CLASSES -->
+
 <section>
+
   <h2>Emotion Classes</h2>
 
   <div class="four">
+
     <div class="card emotion">
       <span>😊</span>Happy
     </div>
+
     <div class="card emotion">
       <span>😢</span>Sad
     </div>
+
     <div class="card emotion">
       <span>😠</span>Angry
     </div>
+
     <div class="card emotion">
       <span>😐</span>Neutral
     </div>
+
   </div>
+
 </section>
 
-<!-- STREAMLIT MODEL CONNECTION -->
+<!-- LIVE DEMONSTRATION -->
 
 <section id="try-model">
+
   <h2>Try Our Model</h2>
 
   <p class="intro">
@@ -393,12 +420,12 @@ footer{
   </p>
 
   <div class="card demo">
+
     <h3>🎙️ Live Emotion Recognition</h3>
 
     <p class="intro" style="margin:10px auto 24px">
-      Our interactive demo uses Wav2Vec2 (SUPERB)
-      with Spectral Gating to analyze speech
-      and predict one of four emotions:
+      The interactive prototype analyzes speech and
+      predicts one of four emotions:
       Happy, Sad, Angry, or Neutral.
     </p>
 
@@ -415,119 +442,151 @@ footer{
       Audio can be recorded or uploaded directly
       in the application.
     </p>
+
   </div>
+
 </section>
 
+<!-- EXPERIMENTAL RESULTS -->
+
 <section>
-  <h2>Models & Experiments</h2>
+
+  <h2>Models &amp; Experiments</h2>
 
   <p class="intro">
-    Several approaches are being evaluated using the
-    current <b>merged_ser_dataset</b>.
-    The table below contains the results available
-    at this stage of the project.
+    Selected results from 5-fold cross-validation.
+    Accuracy is reported as mean ± standard deviation.
   </p>
 
   <div class="tablewrap">
+
     <table>
+
       <thead>
         <tr>
-          <th>Model structure</th>
+          <th>Model</th>
           <th>Dataset</th>
-          <th>Training scheme</th>
-          <th>Results</th>
+          <th>Accuracy</th>
+          <th>Weighted F1</th>
         </tr>
       </thead>
 
       <tbody>
+
         <tr>
-          <td>Baseline MLP – Engineered Features</td>
-          <td>merged_ser_dataset</td>
-          <td>Random 80/20</td>
-          <td>Accuracy: 79%</td>
+          <td>MLP – Engineered Features</td>
+          <td>Merged Dataset</td>
+          <td>78.71% ± 0.88%</td>
+          <td>0.79</td>
         </tr>
 
         <tr>
-          <td>Facebook Wav2Vec2</td>
-          <td>merged_ser_dataset</td>
-          <td>Random 80/20</td>
-          <td>Accuracy: 81%</td>
+          <td>Facebook Wav2Vec2 + Engineered Features</td>
+          <td>Merged Dataset</td>
+          <td>84.29% ± 1.39%</td>
+          <td>0.84</td>
         </tr>
 
         <tr>
-          <td>SUPERB Wav2Vec2</td>
-          <td>merged_ser_dataset</td>
-          <td>Random 80/20</td>
-          <td>Accuracy: 83%</td>
+          <td>SUPERB Wav2Vec2 + Engineered Features</td>
+          <td>Merged Dataset</td>
+          <td>82.65% ± 2.23%</td>
+          <td>0.83</td>
         </tr>
 
         <tr>
           <td>MLP – Engineered Features</td>
-          <td>merged_ser_dataset</td>
-          <td>Multi-iteration · Random 80/20</td>
-          <td>Accuracy: 78.91% ± 1.17%</td>
+          <td>IEMOCAP</td>
+          <td>70.53% ± 1.14%</td>
+          <td>0.69</td>
         </tr>
 
         <tr>
-          <td>Facebook Wav2Vec2</td>
-          <td>merged_ser_dataset</td>
-          <td>Multi-iteration · Random 80/20</td>
-          <td>Accuracy: 82.74% ± 0.91% · F1: 0.83</td>
+          <td>Facebook Wav2Vec2 + Engineered Features</td>
+          <td>IEMOCAP</td>
+          <td>71.78% ± 0.82%</td>
+          <td>0.71</td>
         </tr>
 
         <tr>
-          <td>SUPERB Wav2Vec2</td>
-          <td>merged_ser_dataset</td>
-          <td>Multi-iteration · Random 80/20</td>
-          <td>—</td>
+          <td>SUPERB Wav2Vec2 + Engineered Features</td>
+          <td>IEMOCAP</td>
+          <td>71.20% ± 0.92%</td>
+          <td>0.71</td>
         </tr>
 
-        <tr>
-          <td>MLP – Engineered Features</td>
-          <td>merged_ser_dataset</td>
-          <td>5-Fold Cross-Validation</td>
-          <td>Accuracy: 78.71% ± 0.88% · F1: 0.79</td>
-        </tr>
-
-        <tr>
-          <td>Facebook Wav2Vec2 – Engineered Features</td>
-          <td>merged_ser_dataset</td>
-          <td>5-Fold Cross-Validation</td>
-          <td>Accuracy: 84.29% ± 1.39% · F1: 0.84</td>
-        </tr>
-
-        <tr>
-          <td>SUPERB Wav2Vec2 – Engineered Features</td>
-          <td>merged_ser_dataset</td>
-          <td>5-Fold Cross-Validation</td>
-          <td>Accuracy: 82.65% ± 2.23% · F1: 0.83</td>
-        </tr>
       </tbody>
+
     </table>
+
   </div>
+
+  <p class="note">
+    Results are dataset-specific and do not represent
+    live-demo accuracy.
+  </p>
+
 </section>
 
+<!-- ABLATION STUDY -->
+
 <section>
-  <h2>Dataset</h2>
+
+  <h2>Ablation Study</h2>
 
   <div class="card">
-    <b>Current dataset</b>
 
-    <p class="intro" style="margin:8px 0 0">
-      merged_ser_dataset
+    <p class="intro" style="margin:0">
+      On IEMOCAP with spectral gating, adding engineered
+      features improved accuracy from 67.88% to 70.49%
+      for Facebook Wav2Vec2 and from 68.55% to 71.56%
+      for SUPERB Wav2Vec2.
     </p>
 
-    <p class="placeholder">
-      Additional dataset details will be added
-      as the project progresses.
-    </p>
   </div>
+
 </section>
 
+<!-- DATASETS -->
+
 <section>
-  <h2>Applications</h2>
+
+  <h2>Datasets</h2>
+
+  <div class="card">
+
+    <b>TESS</b>
+
+    <p class="intro">
+      Used in the initial experiments.
+    </p>
+
+    <b>Merged Dataset · 7,664 recordings</b>
+
+    <p class="intro">
+      Combines TESS, RAVDESS, SAVEE, and CREMA-D,
+      using four selected emotion classes.
+    </p>
+
+    <b>IEMOCAP · 4,490 recordings</b>
+
+    <p class="intro" style="margin-bottom:0">
+      Used for further evaluation, audio preprocessing,
+      and ablation experiments.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- POTENTIAL APPLICATIONS -->
+
+<section>
+
+  <h2>Potential Applications</h2>
 
   <div class="four">
+
     <div class="card step">
       <b>Human–Robot Interaction</b>
       <span>Emotion-aware robot responses</span>
@@ -544,26 +603,37 @@ footer{
     </div>
 
     <div class="card step">
-      <b>Future Applications</b>
-      <span>To be expanded</span>
+      <b>Social Robotics</b>
+      <span>Potential emotion-aware interaction</span>
     </div>
+
   </div>
+
 </section>
 
+<!-- FUTURE WORK -->
+
 <section>
-  <h2>Next Steps</h2>
+
+  <h2>Future Work</h2>
 
   <div class="future">
-    Additional datasets · Further experiments ·
-    Final model selection · Model deployment ·
-    Live emotion analysis · Final results and discussion
+    Multilingual emotion recognition ·
+    Speaker-independent evaluation ·
+    Real-world noise robustness ·
+    Robot integration
   </div>
+
 </section>
 
+<!-- PROJECT TEAM -->
+
 <section>
+
   <h2>Project Team</h2>
 
   <div class="card">
+
     <b>Donia Al-Barrak</b>
     <br>
     <b>Shomoukh Al-Otaibi</b>
@@ -572,14 +642,16 @@ footer{
       <b>Supervisor:</b>
       Dr. Muath Al-Suhaibani
     </p>
+
   </div>
+
 </section>
 
 </main>
 
 <footer>
-  Preliminary Project Website ·
-  Content will be updated as the graduation project progresses.
+  Graduation Project · Electrical Engineering ·
+  Prince Sattam bin Abdulaziz University · 2026
 </footer>
 
 </body>
