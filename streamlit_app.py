@@ -366,17 +366,15 @@ h1, h2, h3, p, label {
 
 /* Back to project website */
 
-.back {
-    display: inline-block;
+[data-testid="stMarkdownContainer"] a {
     color: #173f38 !important;
-    text-decoration: none !important;
     font-size: 14px;
     font-weight: 700;
-    margin-bottom: 8px;
+    text-decoration: none !important;
 }
 
-.back:hover {
-    opacity: 0.75;
+[data-testid="stMarkdownContainer"] a:hover {
+    text-decoration: underline !important;
 }
 
 
@@ -700,13 +698,9 @@ h1, h2, h3, p, label {
 # BACK TO WEBSITE
 # ==========================================
 
-st.html("""
-<a class="back"
-href="https://donia-222.github.io/speech-emotion-recognition/"
-target="_self">
-← Back to Project Website
-</a>
-""")
+st.markdown(
+    "[← Back to Project Website](https://donia-222.github.io/speech-emotion-recognition/)"
+)
 
 
 # ==========================================
