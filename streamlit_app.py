@@ -5,12 +5,22 @@ from pathlib import Path
 
 import librosa
 import numpy as np
-import pandas as pd
 import streamlit as st
 import torch
 import torch.nn as nn
 
 from transformers import Wav2Vec2Processor, Wav2Vec2Model
+
+
+# ==========================================
+# PAGE CONFIGURATION
+# ==========================================
+
+st.set_page_config(
+    page_title="Speech Emotion Recognition",
+    page_icon="🎙️",
+    layout="centered"
+)
 
 
 # ==========================================
@@ -306,22 +316,27 @@ def predict(audio_bytes):
 
 
 # ==========================================
-# PAGE CONFIGURATION
+# WEBSITE STYLE
 # ==========================================
 
-st.set_page_config(
-    page_title="Speech Emotion Recognition",
-    page_icon="🎙️",
-    layout="centered"
-)
-
-
-# ==========================================
-# WEBSITE DESIGN
-# ==========================================
-
-st.markdown("""
+st.html("""
 <style>
+
+:root {
+    --bg: #f4f6f5;
+    --card: #ffffff;
+    --text: #244039;
+    --muted: #71817c;
+    --line: #dde5e2;
+    --accent: #173f38;
+    --soft: #eaf2ef;
+    --bar: #548f7d;
+}
+
+.stApp {
+    background: var(--bg);
+    color: var(--text);
+}
 
 .stApp,
 .stApp [data-testid="stMarkdownContainer"] {
@@ -329,40 +344,35 @@ st.markdown("""
                  Segoe UI, Arial, sans-serif;
 }
 
-.stApp {
-    background: #f4f6f5;
-    color: #173f38;
-}
-
 [data-testid="stHeader"] {
-    background: #f4f6f5;
+    background: var(--bg);
 }
 
 .block-container {
     max-width: 900px;
-    padding-top: 3rem;
+    padding-top: 2.5rem;
     padding-bottom: 2rem;
 }
 
 h1, h2, h3, p, label {
-    color: #244039;
+    color: var(--text);
 }
 
 [data-testid="stWidgetLabel"] p,
 [data-testid="stRadio"] label p {
-    color: #244039;
+    color: var(--text);
 }
 
 
-/* Back to website */
+/* Back to project website */
 
 .back {
     display: inline-block;
     color: #173f38 !important;
-    text-decoration: none;
+    text-decoration: none !important;
     font-size: 14px;
     font-weight: 700;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
 }
 
 .back:hover {
@@ -373,12 +383,11 @@ h1, h2, h3, p, label {
 /* Compact header */
 
 .hero {
-    background: #173f38;
+    background: var(--accent);
     color: white;
     padding: 16px 20px;
     border-radius: 14px;
-    margin-bottom: 12px;
-    text-align: left;
+    margin-bottom: 8px;
     display: flex;
     align-items: center;
     gap: 16px;
@@ -387,35 +396,63 @@ h1, h2, h3, p, label {
 .hero-icon {
     font-size: 32px;
     color: #b7d5ca;
+    flex-shrink: 0;
 }
 
 .hero h1 {
-    color: white;
-    font-size: 1.5rem;
-    margin: 0 0 3px;
+    color: white !important;
+    font-size: 25px;
+    font-weight: 750;
+    line-height: 1.25;
+    margin: 0 0 4px;
+    padding: 0;
 }
 
 .hero p {
-    color: #d0e2dc;
+    color: #d0e2dc !important;
+    font-size: 14px;
     margin: 0;
+}
+
+
+/* Section headings */
+
+.section-heading {
+    font-size: 21px;
+    font-weight: 750;
+    color: var(--accent);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-top: 10px;
+    margin-bottom: 8px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 8px;
 }
 
 
 /* Recording tips */
 
 .tips {
-    background: #eaf2ef;
+    background: var(--soft);
+    border: 1px solid var(--line);
     border-radius: 12px;
     padding: 15px 18px;
-    margin: 8px 0 16px;
-    color: #244039;
+    margin: 4px 0 10px;
+    color: var(--text);
     font-size: 14px;
+    line-height: 1.6;
 }
 
 .tips h3 {
     font-size: 16px;
+    font-weight: 750;
     margin: 0 0 6px;
-    color: #173f38;
+    padding: 0;
+    color: var(--accent);
 }
 
 .tips ul {
@@ -423,32 +460,57 @@ h1, h2, h3, p, label {
     padding-left: 20px;
 }
 
+.tips li {
+    margin: 3px 0;
+}
+
 .tips .language {
-    border-top: 1px solid #dde5e2;
+    border-top: 1px solid #d1dfda;
     padding-top: 9px;
     margin: 0;
+    font-size: 13px;
+    color: var(--text);
 }
 
 .tips .optional {
-    color: #71817c;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 
 /* Audio uploader */
 
 [data-testid="stFileUploaderDropzone"] {
-    background: white;
+    background: var(--card);
     border: 1px dashed #a5b7b0;
     border-radius: 12px;
+    padding: 18px;
 }
 
 [data-testid="stFileUploaderDropzone"] * {
-    color: #244039;
+    color: var(--text);
 }
 
 [data-testid="stFileUploaderDropzone"] button {
-    background: #eaf2ef;
-    border: 1px solid #dde5e2;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+
+/* Radio selection */
+
+[data-testid="stRadio"] [role="radio"] {
+    accent-color: #173f38;
+}
+
+[data-testid="stRadio"] label > div:first-child {
+    border-color: #548f7d;
+}
+
+[data-testid="stRadio"] label[aria-checked="true"]
+> div:first-child {
+    background-color: #173f38;
 }
 
 
@@ -457,55 +519,128 @@ h1, h2, h3, p, label {
 .stButton button {
     background: #173f38 !important;
     color: white !important;
-    border: none;
-    border-radius: 10px;
-    min-height: 48px;
+    border: none !important;
+    border-radius: 9px;
+    min-height: 46px;
+    font-weight: 700;
 }
 
 .stButton button p {
     color: white !important;
 }
 
+.stButton button:hover {
+    background: #28594e !important;
+}
 
-/* Prediction result */
+.stButton button:disabled {
+    background: #a5b7b0 !important;
+    opacity: 0.7;
+}
+
+
+/* Predicted emotion */
 
 .result {
-    background: white;
-    border: 1px solid #dde5e2;
-    border-radius: 14px;
-    padding: 22px;
-    margin: 12px 0 24px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 6px 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.result-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.result-emoji {
+    font-size: 40px;
 }
 
 .result-label {
-    color: #71817c;
-    font-size: 0.85rem;
+    color: var(--muted);
+    font-size: 11px;
     letter-spacing: 0.08em;
+    font-weight: 650;
 }
 
 .result-value {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #173f38;
+    font-size: 28px;
+    font-weight: 750;
+    color: var(--accent);
+    line-height: 1.3;
+}
+
+.confidence {
+    text-align: right;
+}
+
+.confidence-value {
+    font-size: 24px;
+    font-weight: 750;
+    color: var(--accent);
+}
+
+.confidence-label {
+    font-size: 12px;
+    color: var(--muted);
 }
 
 
-/* Emotion probability bars */
+/* Emotion probability distribution */
+
+.probability-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 4px;
+}
+
+.probability-title {
+    font-size: 18px;
+    font-weight: 750;
+    color: var(--accent);
+    margin-bottom: 18px;
+}
 
 .prob-row {
     display: flex;
     justify-content: space-between;
-    color: #173f38;
+    align-items: center;
+    color: var(--text);
     font-weight: 600;
+    font-size: 14px;
+    gap: 10px;
     margin-top: 14px;
 }
 
 .track {
-    background: #dde5e2;
-    height: 12px;
-    border-radius: 8px;
+    background: var(--line);
+    height: 13px;
+    border-radius: 5px;
     overflow: hidden;
-    margin: 6px 0 12px;
+    margin: 6px 0 14px;
+}
+
+.fill {
+    background: var(--bar);
+    height: 100%;
+    border-radius: 5px;
+}
+
+.note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-top: 18px;
 }
 
 
@@ -513,57 +648,101 @@ h1, h2, h3, p, label {
 
 .footer {
     text-align: center;
-    color: #71817c;
-    font-size: 0.85rem;
-    margin-top: 36px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 25px;
     padding-top: 18px;
-    border-top: 1px solid #dde5e2;
+    border-top: 1px solid var(--line);
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .hero {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 20px;
+    }
+
+    .hero-icon {
+        font-size: 26px;
+    }
+
+    .result-value {
+        font-size: 24px;
+    }
+
+    .confidence-value {
+        font-size: 21px;
+    }
+
+    .result {
+        padding: 15px;
+    }
+
+    .probability-card {
+        padding: 15px;
+    }
+
 }
 
 </style>
+""")
 
+
+# ==========================================
+# BACK TO WEBSITE
+# ==========================================
+
+st.html("""
 <a class="back"
-   href="https://donia-222.github.io/speech-emotion-recognition/">
-   ← Back to Project Website
+href="https://donia-222.github.io/speech-emotion-recognition/"
+target="_self">
+← Back to Project Website
 </a>
+""")
 
+
+# ==========================================
+# COMPACT HEADER
+# ==========================================
+
+st.html("""
 <div class="hero">
-
-    <div class="hero-icon">
-        〰
-    </div>
-
-    <div>
-        <h1>Speech Emotion Recognition</h1>
-        <p>Interactive Emotion Classifier</p>
-    </div>
-
+<div class="hero-icon">〰</div>
+<div>
+<h1>Speech Emotion Recognition</h1>
+<p>Interactive Emotion Classifier</p>
 </div>
-
-""", unsafe_allow_html=True)
+</div>
+""")
 
 
 # ==========================================
 # AUDIO INPUT
 # ==========================================
 
-st.subheader("Audio Input")
-
-st.write(
-    "Upload an audio file or record your voice."
-)
+st.html("""
+<div class="section-heading">Audio Input</div>
+<div class="section-description">
+Upload an audio file or record your voice.
+</div>
+""")
 
 mode = st.radio(
-
     "Input method",
-
     [
         "Upload Audio",
         "Record Audio"
     ],
-
-    horizontal=True
-
+    horizontal=True,
+    label_visibility="collapsed"
 )
 
 
@@ -571,37 +750,24 @@ mode = st.radio(
 # RECORDING TIPS
 # ==========================================
 
-st.markdown("""
-
+st.html("""
 <div class="tips">
-
-    <h3>Recording Tips</h3>
-
-    <div class="optional">
-        Optional tips for better results:
-    </div>
-
-    <ul>
-
-        <li>Record in a quiet environment.</li>
-
-        <li>Speak clearly and naturally.</li>
-
-        <li>Aim for a 3–6 second recording.</li>
-
-    </ul>
-
-    <p class="language">
-
-        The model can process different languages,
-        but accuracy may be lower for non-English
-        speech, as it was trained on English recordings.
-
-    </p>
-
+<h3>🎙️ Recording Tips</h3>
+<div class="optional">
+Optional tips for better results:
 </div>
-
-""", unsafe_allow_html=True)
+<ul>
+<li>Record in a quiet environment.</li>
+<li>Speak clearly and naturally.</li>
+<li>Aim for a 3–6 second recording.</li>
+</ul>
+<p class="language">
+The model can process different languages,
+but accuracy may be lower for non-English speech,
+as it was trained on English recordings.
+</p>
+</div>
+""")
 
 
 # ==========================================
@@ -672,83 +838,95 @@ if st.button(
 
 
         # ==================================
-        # PREDICTED EMOTION
+        # ANALYSIS RESULT
         # ==================================
 
-        st.subheader("Analysis Result")
+        st.html("""
+        <div class="section-heading">
+        Analysis Result
+        </div>
+        """)
 
-        st.markdown(f"""
-
+        st.html(f"""
         <div class="result">
 
-            <div class="result-label">
-                PREDICTED EMOTION
-            </div>
+        <div class="result-left">
 
-            <div class="result-value">
+        <div class="result-emoji">
+        {EMOJI.get(top, "")}
+        </div>
 
-                {EMOJI.get(top, "")}
-                {top.title()} · {probs[top]*100:.4f}%
-
-            </div>
+        <div>
+        <div class="result-label">
+        PREDICTED EMOTION
+        </div>
+        <div class="result-value">
+        {top.title()}
+        </div>
+        </div>
 
         </div>
 
-        """, unsafe_allow_html=True)
+        <div class="confidence">
+        <div class="confidence-value">
+        {probs[top] * 100:.4f}%
+        </div>
+        <div class="confidence-label">
+        Model Confidence
+        </div>
+        </div>
+
+        </div>
+        """)
 
 
         # ==================================
         # EMOTION PROBABILITIES
         # ==================================
 
-        st.subheader(
-            "Emotion Probability Distribution"
-        )
-
-        colors = {
-            emotion: "#548f7d"
-            for emotion in probs
-        }
+        bars_html = ""
 
         for emotion, probability in probs.items():
 
             value = probability * 100
 
-            st.markdown(f"""
-
+            bars_html += f"""
             <div class="prob-row">
 
-                <span>
-                    {EMOJI.get(emotion, "")}
-                    {emotion.title()}
-                </span>
+            <span>
+            {EMOJI.get(emotion, "")}
+            {emotion.title()}
+            </span>
 
-                <span>
-                    {value:.4f}%
-                </span>
+            <span>
+            {value:.4f}%
+            </span>
 
             </div>
 
             <div class="track">
-
-                <div style="
-                    height:100%;
-                    width:{value:.8f}%;
-                    background:{colors.get(emotion, "#173f38")};
-                    border-radius:8px;
-                ">
-                </div>
-
+            <div class="fill"
+            style="width:{value:.8f}%;">
             </div>
+            </div>
+            """
 
-            """, unsafe_allow_html=True)
+        st.html(f"""
+        <div class="probability-card">
 
-        st.caption(
+        <div class="probability-title">
+        Emotion Probability Distribution
+        </div>
 
-            "Probabilities represent model outputs, "
-            "not measurements of a person's emotional state."
+        {bars_html}
 
-        )
+        <div class="note">
+        Probabilities represent model outputs,
+        not measurements of a person's emotional state.
+        </div>
+
+        </div>
+        """)
 
     except Exception as e:
 
@@ -761,16 +939,10 @@ if st.button(
 # FOOTER
 # ==========================================
 
-st.markdown("""
-
+st.html("""
 <div class="footer">
-
-    Electrical Engineering · Graduation Project 2026
-
-    <br>
-
-    Prince Sattam bin Abdulaziz University
-
+Electrical Engineering · Graduation Project 2026
+<br>
+Prince Sattam bin Abdulaziz University
 </div>
-
-""", unsafe_allow_html=True)
+""")
