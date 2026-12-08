@@ -1,176 +1,241 @@
-
 import io
 import json
-
+from pathlib import Path
 import librosa
-import noisereduce as nr
 import numpy as np
 import pandas as pd
 import streamlit as st
 import torch
 import torch.nn as nn
-from transformers import Wav2Vec2FeatureExtractor, Wav2Vec2Model
+from transformers import Wav2Vec2Processor, Wav2Vec2Model
 
-# ==========================================
-# SETTINGS
-# ==========================================
-
-MODEL_NAME = "superb/wav2vec2-base-superb-er"
-SAMPLE_RATE = 16000
-MAX_SECONDS = 10
-
-GATING_STRENGTH = 0.45
-
-EMOJI = {
-    "angry": "😠",
-    "happy": "😄",
-    "sad": "😢",
-    "neutral": "😐"
-}
-
+MODEL_NAME = "facebook/wav2vec2-base"
+ROOT = Path(__file__).resolve().parent
+device = torch.device("cpu")
 torch.set_num_threads(2)
-
-
-# ==========================================
-# EMOTION CLASSIFIER
-# Updated to match the saved model structure
-# ==========================================
+EMOJI = {"angry": "😠", "happy": "😄", "sad": "😢", "neutral": "😐"}
 
 class EmotionClassifier(nn.Module):
-    def __init__(self, input_dim, num_classes):
-        super().__init__()
 
-        self.network = nn.Sequential(
-            nn.Linear(input_dim, 256),
-            nn.BatchNorm1d(256),
+    def __init__(
+        self,
+        input_dim,
+        num_classes
+    ):
+
+        super(
+            EmotionClassifier,
+            self
+        ).__init__()
+
+        self.fc = nn.Sequential(
+
+            nn.Linear(
+                input_dim,
+                256
+            ),
+
+            nn.BatchNorm1d(
+                256
+            ),
+
             nn.ReLU(),
-            nn.Dropout(0.3),
 
-            nn.Linear(256, 128),
-            nn.BatchNorm1d(128),
+            nn.Dropout(
+                0.3
+            ),
+
+            nn.Linear(
+                256,
+                128
+            ),
+
+            nn.BatchNorm1d(
+                128
+            ),
+
             nn.ReLU(),
-            nn.Dropout(0.3),
 
-            nn.Linear(128, num_classes)
+            nn.Dropout(
+                0.3
+            ),
+
+            nn.Linear(
+                128,
+                num_classes
+            )
         )
 
-    def forward(self, x):
-        return self.network(x)
 
+    def forward(
+        self,
+        x
+    ):
 
-# ==========================================
-# LOAD MODELS
-# ==========================================
+        return self.fc(x)
 
-@st.cache_resource(
-    show_spinner="جاري تحميل المودل، قد يستغرق بعض الوقت..."
-)
-def load_models():
+def extract_wav2vec_features(file_path, processor, wav2vec_model):
 
-    # Load SUPERB Wav2Vec2 feature extractor
-    fe = Wav2Vec2FeatureExtractor.from_pretrained(
-        MODEL_NAME
+    # Wav2Vec2 requires 16 kHz audio
+    signal, sr = librosa.load(
+        file_path,
+        sr=16000
     )
 
-    # Load pretrained Wav2Vec2 model
-    w2v = Wav2Vec2Model.from_pretrained(
-        MODEL_NAME
-    ).eval()
-
-    # Load scaler
-    scaler = np.load("scaler.npz")
-
-    # Load emotion classes
-    with open("classes.json", "r", encoding="utf-8") as f:
-        classes = json.load(f)
-
-    # Initialize emotion classifier
-    clf = EmotionClassifier(
-        input_dim=768,
-        num_classes=len(classes)
-    )
-
-    # Load trained weights
-    state_dict = torch.load(
-        "emotion_classifier.pt",
-        map_location="cpu",
-        weights_only=True
-    )
-
-    clf.load_state_dict(state_dict)
-    clf.eval()
-
-    return fe, w2v, scaler, classes, clf
-
-
-# ==========================================
-# PREDICTION
-# ==========================================
-
-def predict(audio_bytes):
-
-    fe, w2v, scaler, classes, clf = load_models()
-
-    # Load audio and convert to 16 kHz
-    signal, _ = librosa.load(
-        io.BytesIO(audio_bytes),
-        sr=SAMPLE_RATE,
-        duration=MAX_SECONDS
-    )
-
-    # Check audio length
-    if len(signal) < SAMPLE_RATE * 0.5:
-        raise ValueError(
-            "المقطع قصير جداً، جرّب مقطع أطول من نصف ثانية."
-        )
-
-    # Spectral Gating noise reduction
-    signal = nr.reduce_noise(
-        y=signal,
-        sr=SAMPLE_RATE,
-        prop_decrease=GATING_STRENGTH
-    )
-
-    # Wav2Vec2 input processing
-    inputs = fe(
+    input_values = processor(
         signal,
-        sampling_rate=SAMPLE_RATE,
+        sampling_rate=16000,
         return_tensors="pt"
-    ).input_values
+    ).input_values.to(device)
 
-    # Extract features and predict emotion
     with torch.no_grad():
 
-        hidden = w2v(inputs).last_hidden_state
+        outputs = wav2vec_model(input_values)
 
-        # Mean pooling
-        feat = hidden.mean(dim=1).squeeze().numpy()
+        hidden_states = outputs.last_hidden_state
 
-        # StandardScaler
-        feat = (
-            feat - scaler["mean"]
-        ) / scaler["scale"]
-
-        # Convert features to tensor
-        features_tensor = torch.tensor(
-            feat,
-            dtype=torch.float32
-        ).unsqueeze(0)
-
-        # Emotion prediction
-        logits = clf(features_tensor)
-
-        probs = torch.softmax(
-            logits,
+        # Mean pooling across time
+        feature_vector = torch.mean(
+            hidden_states,
             dim=1
-        ).squeeze().numpy()
-        
+        ).squeeze().cpu().numpy()
+
+    return feature_vector
+
+def extract_engineered_features(file_path):
+
+    # Same sampling rate used for the handcrafted features
+    signal, sr = librosa.load(
+        file_path,
+        sr=22050
+    )
+
+    # ----------------------------
+    # MFCC
+    # ----------------------------
+
+    mfcc = librosa.feature.mfcc(
+        y=signal,
+        sr=sr,
+        n_mfcc=20
+    )
+
+    mfcc_mean = np.mean(mfcc, axis=1)
+    mfcc_std = np.std(mfcc, axis=1)
+
+
+    # ----------------------------
+    # STFT
+    # Used for Chroma
+    # ----------------------------
+
+    stft = np.abs(
+        librosa.stft(signal)
+    )
+
+
+    # ----------------------------
+    # Chroma
+    # ----------------------------
+
+    chroma = librosa.feature.chroma_stft(
+        S=stft,
+        sr=sr
+    )
+
+    chroma_mean = np.mean(chroma, axis=1)
+    chroma_std = np.std(chroma, axis=1)
+
+
+    # ----------------------------
+    # Mel Spectrogram
+    # ----------------------------
+
+    mel = librosa.feature.melspectrogram(
+        y=signal,
+        sr=sr
+    )
+
+    mel_mean = np.mean(mel, axis=1)
+    mel_std = np.std(mel, axis=1)
+
+
+    # ----------------------------
+    # Spectral Contrast
+    # ----------------------------
+
+    spectral_contrast = librosa.feature.spectral_contrast(
+        S=stft,
+        sr=sr
+    )
+
+    spectral_contrast_mean = np.mean(
+        spectral_contrast,
+        axis=1
+    )
+
+    spectral_contrast_std = np.std(
+        spectral_contrast,
+        axis=1
+    )
+
+
+    # ----------------------------
+    # Zero Crossing Rate
+    # ----------------------------
+
+    zcr = librosa.feature.zero_crossing_rate(
+        signal
+    )
+
+    zcr_mean = np.mean(zcr, axis=1)
+    zcr_std = np.std(zcr, axis=1)
+
+
+    # Combine all engineered features
+    engineered_features = np.hstack([
+        mfcc_mean,
+        mfcc_std,
+
+        chroma_mean,
+        chroma_std,
+
+        mel_mean,
+        mel_std,
+
+        spectral_contrast_mean,
+        spectral_contrast_std,
+
+        zcr_mean,
+        zcr_std
+    ])
+
+    return engineered_features
+
+@st.cache_resource(show_spinner="جاري تحميل المودل...")
+def load_models():
+    processor = Wav2Vec2Processor.from_pretrained(MODEL_NAME)
+    wav2vec_model = Wav2Vec2Model.from_pretrained(MODEL_NAME).to(device).eval()
+    with np.load(ROOT / "scaler.npz") as data:
+        mean, scale = data["mean"], data["scale"]
+    classes = json.loads((ROOT / "classes.json").read_text())
+    if mean.shape != (1104,) or scale.shape != (1104,):
+        raise ValueError("Expected 1104 scaler features")
+    clf = EmotionClassifier(1104, len(classes)).to(device)
+    clf.load_state_dict(torch.load(ROOT / "emotion_classifier.pt", map_location=device, weights_only=True))
+    clf.eval()
+    return processor, wav2vec_model, mean, scale, classes, clf
+
+def predict(audio_bytes):
+    processor, wav2vec_model, mean, scale, classes, clf = load_models()
+    wav_feat = extract_wav2vec_features(io.BytesIO(audio_bytes), processor, wav2vec_model)
+    eng_feat = extract_engineered_features(io.BytesIO(audio_bytes))
+    features = np.concatenate([wav_feat, eng_feat])
+    features = (features - mean) / scale
+    with torch.no_grad():
+        x = torch.tensor(features, dtype=torch.float32).unsqueeze(0).to(device)
+        probs = torch.softmax(clf(x), dim=1).cpu().numpy()[0]
     return dict(zip(classes, probs.tolist()))
-
-
-# ==========================================
-# STREAMLIT INTERFACE
-# ==========================================
 
 st.set_page_config(
     page_title="Speech Emotion Recognition",
@@ -180,8 +245,8 @@ st.set_page_config(
 st.title("🎙️ Speech Emotion Recognition")
 
 st.caption(
-    "Wav2Vec2 (SUPERB) + Spectral Gating | "
-    "IEMOCAP: angry, happy, sad, neutral"
+    "Facebook Wav2Vec2 + Engineering Features | "
+    "Merged Dataset: angry, happy, sad, neutral"
 )
 
 # Upload and microphone tabs
@@ -253,8 +318,10 @@ if audio_bytes is not None:
             st.success(
                 f"{EMOJI.get(top, '')} "
                 f"المشاعر المتوقعة: **{top}** "
-                f"({probs[top] * 100:.1f}%)"
+                f"({probs[top] * 100:.4f}%)"
             )
+
+            st.table(pd.DataFrame({"Emotion": list(probs), "Probability": [f"{v * 100:.4f}%" for v in probs.values()]}))
 
             # Display emotion probabilities
             st.bar_chart(
