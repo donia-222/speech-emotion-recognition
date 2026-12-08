@@ -350,7 +350,7 @@ st.html("""
 
 .block-container {
     max-width: 900px;
-    padding-top: 2.5rem;
+    padding-top: 4rem;
     padding-bottom: 2rem;
 }
 
@@ -364,17 +364,28 @@ h1, h2, h3, p, label {
 }
 
 
-/* Back to project website */
+/* Back to project website button */
 
-[data-testid="stMarkdownContainer"] a {
+[data-testid="stLinkButton"] a {
+    background: #ffffff !important;
     color: #173f38 !important;
-    font-size: 14px;
-    font-weight: 700;
+    border: 1px solid #a5b7b0 !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    padding: 8px 15px !important;
     text-decoration: none !important;
+    min-height: 38px !important;
 }
 
-[data-testid="stMarkdownContainer"] a:hover {
-    text-decoration: underline !important;
+[data-testid="stLinkButton"] a p,
+[data-testid="stLinkButton"] a span {
+    color: #173f38 !important;
+}
+
+[data-testid="stLinkButton"] a:hover {
+    background: #eaf2ef !important;
+    border-color: #548f7d !important;
 }
 
 
@@ -695,11 +706,13 @@ h1, h2, h3, p, label {
 
 
 # ==========================================
-# BACK TO WEBSITE
+# BACK TO PROJECT WEBSITE
 # ==========================================
 
-st.markdown(
-    "[← Back to Project Website](https://donia-222.github.io/speech-emotion-recognition/)"
+st.link_button(
+    label="← Back to Project Website",
+    url="https://donia-222.github.io/speech-emotion-recognition/",
+    type="secondary"
 )
 
 
