@@ -745,9 +745,10 @@ Upload an audio file or record your voice.
 mode = st.radio(
     "Input method",
     [
-        "Upload Audio",
-        "Record Audio"
+        "Record Audio",
+        "Upload Audio"
     ],
+    index=0,
     horizontal=True,
     label_visibility="collapsed"
 )
@@ -876,7 +877,7 @@ if st.button(
 
         <div class="confidence">
         <div class="confidence-value">
-        {probs[top] * 100:.4f}%
+        {probs[top] * 100:.2f}%
         </div>
         <div class="confidence-label">
         Model Confidence
@@ -906,7 +907,7 @@ if st.button(
             </span>
 
             <span>
-            {value:.4f}%
+            {value:.2f}%
             </span>
 
             </div>
